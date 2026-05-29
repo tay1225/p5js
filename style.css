@@ -1,0 +1,219 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  color: #f1f5f9;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 80px 20px;
+}
+
+.bg-decoration {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  z-index: -1;
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  filter: blur(100px);
+  opacity: 0.25; 
+  border-radius: 50%;
+  animation: floatMovement 15s infinite alternate ease-in-out;
+}
+
+.blob-1 { width: 600px; height: 600px; background: #3b82f6; top: -150px; right: -100px; }
+.blob-2 { width: 500px; height: 500px; background: #8b5cf6; bottom: -150px; left: -100px; animation-delay: -4s; }
+.blob-3 { width: 400px; height: 400px; background: #ec4899; top: 30%; left: 20%; animation-delay: -8s; }
+
+@keyframes floatMovement {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(60px, 50px) scale(1.1); }
+}
+
+header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.badge {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+  color: white;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-family: 'Montserrat';
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  display: inline-block;
+  margin-bottom: 15px;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.4);
+}
+
+header h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 3.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: -1px;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.2);
+}
+
+#projects {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  max-width: 950px;
+  gap: 40px;
+  align-items: start;
+}
+
+.cell-wrapper {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.cell-wrapper:hover {
+  transform: translateY(-10px);
+  background: rgba(30, 41, 59, 0.9);
+  border-color: #3b82f6;
+  box-shadow: 0 25px 50px rgba(59, 130, 246, 0.25);
+}
+
+.cell-wrapper.high-light {
+  border: 1.5px solid rgba(139, 92, 246, 0.4);
+}
+.cell-wrapper.high-light:hover {
+  border-color: #8b5cf6;
+  box-shadow: 0 25px 50px rgba(139, 92, 246, 0.25);
+}
+
+.cell-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 18px;
+  gap: 12px;
+}
+
+.cell-header i { 
+  color: #3b82f6; 
+  font-size: 1.3rem;
+  text-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+}
+
+.cell-title {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #f8fafc;
+}
+
+#projects .cell {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0f172a; 
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#projects .cell iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border: none;
+  display: block;
+}
+
+.card-1 iframe, .card-4 iframe {
+  width: 600px; 
+  height: 400px;
+  transform: translate(-50%, -50%) scale(0.68);
+}
+
+/* 과제 2, 3 (세로형 400x600) */
+.card-2 iframe, .card-3 iframe {
+  width: 400px; 
+  height: 600px;
+  transform: translate(-50%, -50%) scale(0.68);
+}
+
+.project-info {
+  margin-top: 20px;
+  padding: 16px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.info-header {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #60a5fa;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.info-header i {
+  color: #60a5fa;
+  text-shadow: none;
+}
+
+.project-info ul {
+  list-style: none;
+}
+
+.project-info ul li {
+  font-size: 0.85rem;
+  margin-bottom: 10px;
+  color: #cbd5e1;
+  display: flex;
+  align-items: center;
+}
+
+.project-info ul li:last-child {
+  margin-bottom: 0;
+}
+
+.key-label {
+  background: #334155;
+  color: #38bdf8; 
+  padding: 3px 10px;
+  border-radius: 6px;
+  border: 1px solid #475569;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  font-weight: 700;
+  font-size: 0.75rem;
+  font-family: 'Montserrat';
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+footer {
+  margin-top: 100px;
+  color: #64748b;
+  font-family: 'Montserrat';
+  font-size: 0.85rem;
+}
+
+footer strong { 
+  color: #94a3b8; 
+}
